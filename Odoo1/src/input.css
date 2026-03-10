@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --color-brand-primary: #D97706;
+    /* Amber 600 */
+    --color-brand-secondary: #B45309;
+    /* Amber 700 */
+    --color-accent-light: #FEF3C7;
+    /* Amber 100 */
+    --color-warm-bg: #ffffff;
+    /* Warm Cream */
+    --color-warm-text: #292524;
+    /* Stone 800 */
+    --color-warm-gray: #78716c;
+    /* Stone 500 */
+    --color-tuscany: #FCD12A;
+    /* Tuscany Yellow */
+    --font-inter: "Inter", sans-serif;
+    --animate-fade-in-up: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    --animate-float: float 8s ease-in-out infinite;
+    --animate-shimmer: shimmer 2.5s linear infinite;
+}
+
+@layer base {
+    :root {
+        --color-warm-bg: #ffffff;
+        --color-warm-text: #292524;
+        --color-accent-light: #FEF3C7;
+        --color-tuscany: #FCD12A;
+    }
+
+    :root.dark {
+        --color-warm-bg: #0a0a0a;
+        /* Almost Black */
+        --color-warm-text: #ffffff;
+        /* Pure White */
+        --color-accent-light: #451a03;
+        /* Amber 950 */
+        --color-brand-primary: #fbbf24;
+        /* Amber 400 (Brighter for dark mode) */
+    }
+
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-family: var(--font-inter);
+        background-color: var(--color-warm-bg);
+        color: var(--color-warm-text);
+        transition: background-color 0.5s ease, color 0.5s ease;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: radial-gradient(circle at 10% 10%, rgba(217, 119, 6, 0.04) 0%, transparent 40%),
+            radial-gradient(circle at 90% 10%, rgba(13, 148, 136, 0.04) 0%, transparent 40%),
+            radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.03) 0%, transparent 60%);
+        background-attachment: fixed;
+    }
+}
+
+/* Floating Icons Background */
+.bg-icon {
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.1;
+    animation: float-random 20s linear infinite;
+}
+
+.dark .bg-icon {
+    opacity: 0.15;
+}
+
+@keyframes float-random {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -50px) rotate(10deg) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-20px, 30px) rotate(-10deg) scale(0.9);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}

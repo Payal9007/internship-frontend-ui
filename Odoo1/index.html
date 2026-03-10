@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BWays - Professional Enterprise Solutions</title>
+    <link href="./src/output.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <style>
+        .stagger-1 {
+            animation-delay: 100ms;
+        }
+
+        .stagger-2 {
+            animation-delay: 200ms;
+        }
+
+        .stagger-3 {
+            animation-delay: 300ms;
+        }
+
+        .stagger-4 {
+            animation-delay: 400ms;
+        }
+
+        .stagger-5 {
+            animation-delay: 500ms;
+        }
+
+        .stagger-6 {
+            animation-delay: 600ms;
+        }
+
+        .natural-texture {
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2378716c' fill-opacity='0.03' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='1'/%3E%3Ccircle cx='13' cy='13' r='1'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .blob-shape {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+
+            0%,
+            100% {
+                border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            }
+
+            34% {
+                border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%;
+            }
+
+            67% {
+                border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%;
+            }
+        }
+
+        /* Scroll Animation Classes */
+        .reveal-on-scroll,
+        .reveal-slide-left,
+        .reveal-slide-right {
+            opacity: 0;
+            transition: all 1.2s cubic-bezier(0.2, 1, 0.2, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal-on-scroll {
+            transform: translateY(100px) scale(0.95);
+        }
+
+        .reveal-slide-left {
+            transform: translateX(-100px);
+        }
+
+        .reveal-slide-right {
+            transform: translateX(100px);
+        }
+
+        .reveal-visible {
+            opacity: 1 !important;
+            transform: translate(0) scale(1) !important;
+        }
+
+        @keyframes slideLeft {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-slide-left {
+            animation: slideLeft 25s linear infinite;
+        }
+
+        .animate-slide-left:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes aurora {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(20px, -30px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        .animate-aurora {
+            animation: aurora 15s ease-in-out infinite;
+        }
+
+        /* Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(to right, #ff6b00, #ffb800);
+            z-index: 100;
+            transition: width 0.1s ease-out;
+        }
+
+        @keyframes rocketLaunch {
+            0% {
+                transform: translateY(50px) rotate(-45deg);
+                opacity: 0;
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(-45deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-30px) rotate(-45deg);
+                opacity: 1;
+            }
+        }
+
+        .animate-rocket {
+            animation: rocketLaunch 3s ease-in-out infinite alternate;
+        }
+
+        /* Unique Interactive Card Hover */
+        .card-interactive {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-interactive:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(255, 107, 0, 0.15);
+            background: linear-gradient(145deg, #ffffff 0%, #fffbf0 100%);
+        }
+
+        .dark .card-interactive:hover {
+            background: linear-gradient(145deg, #1c1917 0%, #292524 100%);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-interactive:hover h3 {
+            color: #ff6b00;
+        }
+
+        .card-interactive:hover .icon-container {
+            transform: scale(1.2) rotate(8deg);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Dark Animated Mesh */
+        @keyframes meshMove {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(5%, 5%) scale(1.05);
+            }
+
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        .animate-mesh {
+            animation: meshMove 15s ease-in-out infinite alternate;
+        }
+
+        .glass-dark {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-dark:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 107, 0, 0.3);
+        }
+
+        @keyframes float-slow {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+        }
+
+        .animate-float-slow {
+            animation: float-slow 20s ease-in-out infinite;
+        }
+
+        @keyframes text-shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .text-shimmer {
+            background: linear-gradient(90deg, #ff6b00, #ffb800, #ff6b00);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: text-shimmer 4s linear infinite;
+        }
+
+        /* New Tech Circle Animations */
+        @keyframes orbit-rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .orbit-container {
+            position: relative;
+        }
+
+        .tech-circle-dark {
+            background: #ffffff;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dark .tech-circle-dark {
+            background: #1a1a1a;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .orbit-container:hover .tech-circle-dark {
+            transform: scale(1.1);
+            background: #FEF9C3 !important;
+            border-color: transparent;
+            box-shadow: 0 15px 30px rgba(254, 249, 195, 0.4);
+            z-index: 20;
+        }
+
+        .orbit-container:hover i {
+            color: #ff6b00 !important;
+            transform: scale(1.1);
+        }
+
+        /* Footer Link Hover Animation */
+        .footer-link {
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            transform: translateX(8px);
+            color: #ff6b00 !important;
+        }
+
+        .footer-link::before {
+            content: '';
+            width: 0;
+            height: 1px;
+            background: #ff6b00;
+            margin-right: 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover::before {
+            width: 12px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-warm-bg text-warm-text dark:text-white natural-texture overflow-x-hidden">
+
+    <div id="scroll-progress"></div>
+
+    <!-- Floating Background Icons -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-[-1]">
+        <i class="fa-solid fa-layer-group bg-icon text-6xl text-amber-500"
+            style="top: 10%; left: 5%; animation-delay: 0s;"></i>
+        <i class="fa-solid fa-code bg-icon text-5xl text-blue-500"
+            style="top: 25%; left: 85%; animation-delay: -5s;"></i>
+        <i class="fa-solid fa-database bg-icon text-7xl text-purple-500"
+            style="top: 60%; left: 10%; animation-delay: -10s;"></i>
+        <i class="fa-solid fa-chart-pie bg-icon text-5xl text-rose-500"
+            style="top: 80%; left: 80%; animation-delay: -15s;"></i>
+        <i class="fa-solid fa-microchip bg-icon text-6xl text-emerald-500"
+            style="top: 40%; left: 50%; animation-delay: -2s;"></i>
+        <i class="fa-solid fa-rocket bg-icon text-4xl text-orange-600"
+            style="top: 15%; left: 60%; animation-delay: -8s;"></i>
+        <i class="fa-solid fa-cloud bg-icon text-8xl text-sky-400"
+            style="top: 70%; left: 40%; animation-delay: -12s;"></i>
+        <i class="fa-solid fa-shield-halved bg-icon text-5xl text-indigo-500"
+            style="top: 30%; left: 30%; animation-delay: -4s;"></i>
+    </div>
+
+    <!-- Navbar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-warm-bg/80 backdrop-blur-md border-b border-stone-200/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-12">
+                <a href="#" class="flex items-center gap-2 group">
+                    <img src="./imges/logo.png" alt="BWays Logo"
+                        class="h-10 w-auto object-contain transition-transform group-hover:scale-105">
+                    <span class="text-2xl font-bold text-warm-text tracking-tight">BWays<span
+                            class="text-brand-primary">.</span></span>
+                </a>
+                <div class="hidden md:flex items-center gap-6 text-sm font-medium text-warm-gray">
+                    <a href="apps.html"
+                        class="hover:text-brand-primary transition-colors bg-white/50 dark:bg-stone-800/50 px-3 py-1.5 rounded-full hover:bg-white dark:hover:bg-stone-800">Apps</a>
+                    <a href="industries.html"
+                        class="hover:text-brand-primary transition-colors bg-white/50 dark:bg-stone-800/50 px-3 py-1.5 rounded-full hover:bg-white dark:hover:bg-stone-800">Industries</a>
+                    <a href="community.html"
+                        class="hover:text-brand-primary transition-colors bg-white/50 dark:bg-stone-800/50 px-3 py-1.5 rounded-full hover:bg-white dark:hover:bg-stone-800">Community</a>
+                    <a href="pricing.html"
+                        class="hover:text-brand-primary transition-colors bg-white/50 dark:bg-stone-800/50 px-3 py-1.5 rounded-full hover:bg-white dark:hover:bg-stone-800">Pricing</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#"
+                    class="hidden sm:block bg-brand-primary text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-brand-secondary transition shadow-lg shadow-amber-900/10 hover:shadow-brand-primary/20 transform hover:-translate-y-0.5">Try
+                    it free</a>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-warm-text focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-stone-100 py-6 px-6">
+            <div class="flex flex-col gap-4">
+                <a href="apps.html"
+                    class="text-lg font-bold text-warm-text hover:text-brand-primary transition-colors py-2 border-b border-stone-50">Apps</a>
+                <a href="industries.html"
+                    class="text-lg font-bold text-warm-text hover:text-brand-primary transition-colors py-2 border-b border-stone-50">Industries</a>
+                <a href="community.html"
+                    class="text-lg font-bold text-warm-text hover:text-brand-primary transition-colors py-2 border-b border-stone-50">Community</a>
+                <a href="pricing.html"
+                    class="text-lg font-bold text-warm-text hover:text-brand-primary transition-colors py-2 border-b border-stone-50">Pricing</a>
+                <a href="#" class="mt-4 bg-brand-primary text-white text-center py-3 rounded-xl font-bold">Try it
+                    free</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main id="hero" class="pt-24 pb-16 relative overflow-hidden min-h-[75vh] flex items-center text-center">
+        <!-- Animated Blobs Background -->
+        <div
+            class="absolute top-20 left-[10%] w-96 h-96 bg-amber-200/30 blob-shape mix-blend-multiply filter blur-[60px] opacity-70 animate-float">
+        </div>
+        <div class="absolute bottom-10 right-[10%] w-72 h-72 bg-orange-200/30 blob-shape mix-blend-multiply filter blur-[50px] opacity-70"
+            style="animation-delay: 2s; animation-direction: reverse;"></div>
+
+        <div class="max-w-4xl mx-auto px-6 relative z-10 w-full">
+            <div
+                class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white dark:bg-stone-800 border border-stone-200/80 dark:border-stone-700 text-[10px] font-bold text-brand-primary tracking-wide shadow-sm animate-fade-in-up">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                Start your digital journey
+            </div>
+
+            <h1
+                class="text-4xl md:text-6xl font-extrabold mb-6 leading-[1.1] text-warm-text animate-fade-in-up stagger-1 tracking-tight">
+                All your business on <br>
+                <span class="text-brand-primary relative inline-block">
+                    one platform.
+                    <svg class="absolute w-full h-3 -bottom-1 left-0 text-accent-light -z-10" viewBox="0 0 100 10"
+                        preserveAspectRatio="none">
+                        <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none" />
+                    </svg>
+                </span>
+            </h1>
+
+            <h2
+                class="text-base md:text-lg text-warm-gray font-normal mb-10 animate-fade-in-up stagger-2 leading-relaxed max-w-2xl mx-auto">
+                Simple, efficient, yet <span
+                    class="bg-amber-100/50 dark:bg-amber-900/30 px-2 font-semibold text-brand-primary rounded-lg border border-amber-200/30 dark:border-amber-800/30">affordable!</span><br>
+                Use the power of integrated apps to scale faster.
+            </h2>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-12 animate-fade-in-up stagger-3">
+                <a href="#"
+                    class="bg-brand-primary text-white px-8 py-3 rounded-[2rem] font-bold text-lg hover:bg-brand-secondary transition shadow-xl shadow-amber-500/20 hover:-translate-y-1 transform duration-200 min-w-[180px]">Start
+                    now - It's free</a>
+                <a href="#"
+                    class="bg-white dark:bg-stone-800 text-warm-text border border-stone-200 dark:border-stone-700 px-8 py-3 rounded-[2rem] font-medium text-lg hover:bg-stone-50 dark:hover:bg-stone-700 transition flex items-center gap-3 hover:border-stone-300 shadow-sm min-w-[180px] justify-center">
+                    <i class="fa-regular fa-calendar-check text-brand-primary"></i> Meet an advisor
+                </a>
+            </div>
+
+            <!-- Small Banner -->
+            <div
+                class="inline-flex items-center gap-3 bg-white/60 dark:bg-stone-800/60 backdrop-blur-sm py-2 px-5 rounded-full border border-stone-200/50 dark:border-stone-700/50 animate-fade-in-up stagger-4 shadow-sm hover:scale-105 transition-transform duration-300 cursor-pointer">
+                <div class="flex items-center gap-2">
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-primary"></span>
+                    </span>
+                    <span class="text-warm-text text-xs font-semibold">Business Show: Kolhapur</span>
+                </div>
+                <span class="w-px h-3 bg-stone-300 dark:bg-stone-600"></span>
+                <span class="text-warm-gray text-[10px] font-medium">Jan 21</span>
+                <i class="fa-solid fa-arrow-right text-brand-primary text-[10px] ml-1"></i>
+            </div>
+
+
+        </div>
+    </main>
+
+    <!-- Apps Section -->
+    <section id="apps-section"
+        class="px-6 relative z-0 pb-20 pt-20 bg-white dark:bg-stone-900 border-b border-stone-50 dark:border-stone-800/50">
+        <div id="apps-grid"
+            class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6 justify-items-center">
+            <!-- Dynamic Apps will be inserted here via JavaScript -->
+        </div>
+
+        <!-- View all Apps Link -->
+        <div class="mt-16 text-center reveal-on-scroll" data-delay="600">
+            <a href="apps.html"
+                class="inline-flex items-center gap-3 text-odoo-cyan hover:text-odoo-cyan/80 font-bold text-xl transition-all group">
+                View all Apps
+                <span
+                    class="text-3xl font-handwriting transform group-hover:translate-x-2 transition-transform duration-300">→</span>
+            </a>
+        </div>
+    </section>
+
+
+
+    <!-- Enterprise Software Section (Dark & Animated) -->
+    <section id="enterprise-section" class="py-28 relative overflow-hidden" style="background-color: #FEF9C3;">
+        <!-- Dynamic Background Effects -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <!-- Gradient Orbs -->
+            <div
+                class="absolute top-0 -left-20 w-[600px] h-[600px] bg-amber-400/20 rounded-full blur-[120px] animate-mesh">
+            </div>
+            <div class="absolute bottom-0 -right-20 w-[500px] h-[500px] bg-orange-400/15 rounded-full blur-[100px] animate-mesh"
+                style="animation-delay: -7s;"></div>
+            <div
+                class="absolute top-1/3 right-1/4 w-[300px] h-[300px] bg-yellow-300/20 rounded-full blur-[80px] animate-float-slow">
+            </div>
+
+            <!-- Subtle Grid Pattern -->
+            <div class="absolute inset-0 opacity-[0.15]"
+                style="background-image: linear-gradient(rgba(217,119,6,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(217,119,6,0.1) 1px, transparent 1px); background-size: 50px 50px;">
+            </div>
+
+            <!-- Floating Geometric Shapes (Darker) -->
+            <div class="absolute top-[10%] left-[8%] w-16 h-16 border-[3px] border-amber-600/50 rounded-lg rotate-45 animate-float"
+                style="animation-duration: 6s;"></div>
+            <div class="absolute top-[20%] right-[12%] w-12 h-12 border-[3px] border-orange-500/45 rounded-full animate-float"
+                style="animation-duration: 8s; animation-delay: -2s;"></div>
+            <div class="absolute bottom-[15%] left-[15%] w-20 h-20 border-[3px] border-amber-700/40 rounded-2xl rotate-12 animate-float"
+                style="animation-duration: 10s; animation-delay: -4s;"></div>
+            <div class="absolute bottom-[25%] right-[8%] w-14 h-14 border-[3px] border-orange-600/45 rounded-lg -rotate-12 animate-float"
+                style="animation-duration: 7s; animation-delay: -1s;"></div>
+            <div class="absolute top-[60%] left-[5%] w-10 h-10 border-[3px] border-amber-500/40 rounded-full animate-float"
+                style="animation-duration: 9s; animation-delay: -3s;"></div>
+            <div class="absolute top-[40%] right-[5%] w-8 h-8 bg-amber-600/30 rounded-full animate-float"
+                style="animation-duration: 5s;"></div>
+
+            <!-- Decorative Dots (Darker) -->
+            <div class="absolute top-[15%] left-[25%] w-3 h-3 bg-amber-600/60 rounded-full animate-pulse"></div>
+            <div class="absolute top-[35%] right-[20%] w-2 h-2 bg-orange-600/50 rounded-full animate-pulse"
+                style="animation-delay: -1s;"></div>
+            <div class="absolute bottom-[20%] left-[30%] w-4 h-4 bg-amber-700/45 rounded-full animate-pulse"
+                style="animation-delay: -2s;"></div>
+            <div class="absolute bottom-[40%] right-[25%] w-2 h-2 bg-amber-400/30 rounded-full animate-pulse"
+                style="animation-delay: -0.5s;"></div>
+
+            <!-- Radial Gradient Overlay -->
+            <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(254,249,195,0.5)_70%)]">
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <div
+                    class="inline-block px-4 py-1.5 rounded-full bg-black/5 border border-black/10 text-black/60 text-xs font-bold tracking-widest uppercase mb-6 animate-pulse">
+                    The Future Foundation
+                </div>
+                <h2 class="text-4xl md:text-6xl font-extrabold text-stone-900 font-inter tracking-tight">
+                    Enterprise software
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white/40 backdrop-blur-md border border-white/40 p-10 rounded-[3rem] transition-all duration-500 group reveal-on-scroll"
+                    data-delay="0">
+                    <div
+                        class="w-14 h-14 bg-brand-primary/20 rounded-2xl flex items-center justify-center text-brand-primary text-2xl mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-code-branch"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-stone-900 mb-4 group-hover:text-brand-primary transition-colors">
+                        Open
+                        source</h3>
+                    <p class="text-stone-800/70 leading-relaxed">
+                        Behind the technology is a community of 100k+ developers collaborating worldwide. We're united
+                        by the spirit of open source.
+                    </p>
+                </div>
+
+                <div class="bg-white/40 backdrop-blur-md border border-white/40 p-10 rounded-[3rem] transition-all duration-500 group reveal-on-scroll"
+                    data-delay="100">
+                    <div
+                        class="w-14 h-14 bg-indigo-500/20 rounded-2xl flex items-center justify-center text-indigo-600 text-2xl mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-unlock-keyhole"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-stone-900 mb-4 group-hover:text-brand-primary transition-colors">
+                        No
+                        vendor lock-in</h3>
+                    <p class="text-stone-800/70 leading-relaxed">
+                        No proprietary data formats. You own your data. GitHub access, and the flexibility to host
+                        anywhere you choose.
+                    </p>
+                </div>
+
+                <div class="bg-white/40 backdrop-blur-md border border-white/40 p-10 rounded-[3rem] transition-all duration-500 group reveal-on-scroll"
+                    data-delay="200">
+                    <div
+                        class="w-14 h-14 bg-teal-500/20 rounded-2xl flex items-center justify-center text-teal-600 text-2xl mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-stone-900 mb-4 group-hover:text-brand-primary transition-colors">
+                        Highly customizable</h3>
+                    <p class="text-stone-800/70 leading-relaxed">
+                        Use BWays Studio to automate actions, design custom screens, reports, or web hooks with a
+                        powerful visual editor.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Platform Section -->
+    <section id="tech-section" class="py-16 bg-white dark:bg-black relative overflow-hidden reveal-on-scroll">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div
+                class="absolute top-[10%] left-[5%] w-[500px] h-[500px] bg-brand-primary/5 rounded-full blur-[120px] animate-float-slow">
+            </div>
+            <div class="absolute bottom-[10%] right-[5%] w-[400px] h-[400px] bg-amber-400/5 rounded-full blur-[100px] animate-float-slow"
+                style="animation-delay: -10s;"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-[0.2] dark:opacity-[0.3]"
+                style="background-image: radial-gradient(#ff6b00 2px, transparent 2px); background-size: 25px 25px;">
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-6 relative z-10 pt-10 text-center">
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-12 font-inter tracking-tight">
+                <span class="text-shimmer">All the tech in one platform</span>
+            </h2>
+
+            <!-- Tech Platform Grid (6 Items) -->
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10 justify-items-center">
+                <div class="group flex flex-col items-center gap-4 reveal-on-scroll" data-delay="0">
+                    <div class="orbit-container">
+                        <div
+                            class="w-32 h-32 md:w-40 md:h-40 rounded-full tech-circle-dark flex items-center justify-center shadow-lg">
+                            <i
+                                class="fa-solid fa-desktop text-4xl md:text-5xl text-stone-600 transition-all duration-300"></i>
+                        </div>
+                    </div>
+                    <span class="font-bold text-warm-text text-base tracking-wide">Shop Floor</span>
+                </div>
+
+                <div class="group flex flex-col items-center gap-4 reveal-on-scroll" data-delay="100">
+                    <div class="orbit-container">
+                        <div
+                            class="w-32 h-32 md:w-40 md:h-40 rounded-full tech-circle-dark flex items-center justify-center shadow-lg">
+                            <i
+                                class="fa-solid fa-receipt text-4xl md:text-5xl text-stone-600 transition-all duration-300"></i>
+                        </div>
+                    </div>
+                    <span class="font-bold text-warm-text text-base tracking-wide">Expenses</span>
+                </div>
+
+                <div class="group flex flex-col items-center gap-4 reveal-on-scroll" data-delay="200">
+                    <div class="orbit-container">
+                        <div
+                            class="w-32 h-32 md:w-40 md:h-40 rounded-full tech-circle-dark flex items-center justify-center shadow-lg">
+                            <i
+                                class="fa-solid fa-cash-register text-4xl md:text-5xl text-stone-600 transition-all duration-300"></i>
+                        </div>
+                    </div>
+                    <span class="font-bold text-warm-text text-base tracking-wide">Point of Sale</span>
+                </div>
+
+                <div class="group flex flex-col items-center gap-4 reveal-on-scroll" data-delay="300">
+                    <div class="orbit-container">
+                        <div
+                            class="w-32 h-32 md:w-40 md:h-40 rounded-full tech-circle-dark flex items-center justify-center shadow-lg">
+                            <i
+                                class="fa-solid fa-microchip text-4xl md:text-5xl text-stone-600 transition-all duration-300"></i>
+                        </div>
+                    </div>
+                    <span class="font-bold text-warm-text text-base tracking-wide">IoT</span>
+                </div>
+
+                <div class="group flex flex-col items-center gap-4 reveal-on-scroll" data-delay="400">
+                    <div class="orbit-container">
+                        <div
+                            class="w-32 h-32 md:w-40 md:h-40 rounded-full tech-circle-dark flex items-center justify-center shadow-lg">
+                            <i
+                                class="fa-solid fa-tablet-screen-button text-4xl md:text-5xl text-stone-600 transition-all duration-300"></i>
+                        </div>
+                    </div>
+                    <span class="font-bold text-warm-text text-base tracking-wide">Frontdesk</span>
+                </div>
+
+                <div class="group flex flex-col items-center gap-4 reveal-on-scroll" data-delay="500">
+                    <div class="orbit-container">
+                        <div
+                            class="w-32 h-32 md:w-40 md:h-40 rounded-full tech-circle-dark flex items-center justify-center shadow-lg">
+                            <i
+                                class="fa-solid fa-barcode text-4xl md:text-5xl text-stone-600 transition-all duration-300"></i>
+                        </div>
+                    </div>
+                    <span class="font-bold text-warm-text text-base tracking-wide">Inventory</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Join Users Section (Redesigned & Professional) -->
+    <section id="join-section" class="py-24 bg-white border-y border-stone-100 relative overflow-hidden">
+        <!-- Background Decoration -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
+            <div
+                class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-brand-primary/10 rounded-full blur-[100px] animate-aurora">
+            </div>
+            <div class="absolute top-[40%] -right-[10%] w-[30%] h-[50%] bg-orange-400/20 rounded-full blur-[120px] animate-aurora"
+                style="animation-delay: -5s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                <!-- Left Content: The Big Number -->
+                <div class="reveal-slide-left">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 text-brand-primary text-sm font-bold mb-6">
+                        <i class="fa-solid fa-users"></i> Global Trust
+                    </div>
+                    <h2 class="text-5xl md:text-7xl font-extrabold text-warm-text leading-tight mb-6">
+                        Join <span class="text-brand-primary inline-block">
+                            <span id="user-count">0</span>M+
+                        </span>
+                        <br>Business Users
+                    </h2>
+                    <p class="text-xl text-warm-gray leading-relaxed mb-8 max-w-lg">
+                        From startups to Fortune 500s, over <span class="font-bold text-warm-text">15 million</span>
+                        people grow their business efficiency daily with BWays.
+                    </p>
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-2 gap-6 mt-10">
+                        <div
+                            class="p-6 rounded-3xl bg-white/50 backdrop-blur-md border border-white shadow-sm hover:shadow-lg transition-all">
+                            <div class="text-3xl font-bold text-brand-primary mb-1">120+</div>
+                            <div class="text-xs text-warm-gray uppercase tracking-widest font-bold">Countries</div>
+                        </div>
+                        <div
+                            class="p-6 rounded-3xl bg-white/50 backdrop-blur-md border border-white shadow-sm hover:shadow-lg transition-all">
+                            <div class="text-3xl font-bold text-brand-primary mb-1">99.9%</div>
+                            <div class="text-xs text-warm-gray uppercase tracking-widest font-bold">Uptime</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content: The Interactive Visual -->
+                <div class="relative reveal-slide-right">
+                    <!-- Glass Testimonial Card -->
+                    <div
+                        class="relative z-20 bg-white/80 backdrop-blur-xl p-8 rounded-[3rem] shadow-2xl shadow-stone-200/50 border border-white transform hover:-rotate-1 transition-transform duration-500">
+                        <div class="flex items-center gap-4 mb-6">
+                            <img src="https://ui-avatars.com/api/?name=KPMG&background=0D47A1&color=fff"
+                                class="w-12 h-12 rounded-xl" alt="KPMG">
+                            <div>
+                                <h4 class="font-bold text-warm-text">Harry Van Doude</h4>
+                                <p class="text-xs text-warm-gray uppercase tracking-tight">CFO at KPMG</p>
+                            </div>
+                        </div>
+                        <p class="text-lg text-warm-text italic leading-relaxed mb-6">
+                            "The processing time for accounting documents has been noticeably reduced from 2 days to
+                            only 8 hours. We can now focus on what matters most."
+                        </p>
+                        <div class="flex gap-1 text-amber-400">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+
+                    <!-- Floating User Bubbles -->
+                    <div class="absolute -top-6 right-4 w-12 h-12 md:w-16 md:h-16 rounded-full border-4 border-white shadow-xl animate-float z-30"
+                        style="animation-delay: 1s;">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+M&background=E91E63&color=fff"
+                            class="rounded-full" alt="User">
+                    </div>
+                    <div class="absolute top-1/4 -right-2 w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-white shadow-xl animate-float z-30"
+                        style="animation-delay: 2s; animation-direction: reverse;">
+                        <img src="https://ui-avatars.com/api/?name=John+D&background=009688&color=fff"
+                            class="rounded-full" alt="User">
+                    </div>
+                    <div class="absolute -bottom-4 right-8 w-10 h-10 md:w-14 md:h-14 rounded-full border-4 border-white shadow-xl animate-float z-30"
+                        style="animation-delay: 3s;">
+                        <img src="https://ui-avatars.com/api/?name=Alex+R&background=FF9800&color=fff"
+                            class="rounded-full" alt="User">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Unleash Growth Section -->
+    <section id="unleash-section" class="py-32 bg-[#F9F6F0] relative overflow-hidden reveal-on-scroll">
+        <!-- Animated Background Orbs (same for unity) -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
+            <div
+                class="absolute top-[20%] right-[10%] w-[40%] h-[40%] bg-brand-primary/10 rounded-full blur-[100px] animate-aurora">
+            </div>
+            <div class="absolute -bottom-[10%] -left-[10%] w-[30%] h-[50%] bg-orange-400/20 rounded-full blur-[120px] animate-aurora"
+                style="animation-delay: -7s;"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <div class="mb-10 relative inline-block">
+                <i class="fa-solid fa-rocket text-7xl text-brand-primary animate-rocket"></i>
+                <div
+                    class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-12 h-2 bg-brand-primary/20 blur-md rounded-full">
+                </div>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-bold text-warm-text font-inter mb-8">Unleash <br><span
+                    class="text-brand-primary font-handwriting" style="font-family: cursive;">your growth
+                    potential</span></h2>
+            <a href="#hero"
+                class="inline-block bg-brand-primary text-white text-xl font-bold px-10 py-4 rounded-full shadow-xl shadow-brand-primary/30 hover:shadow-brand-primary/50 hover:-translate-y-1 transition-all duration-300">Start
+                now - It's free</a>
+        </div>
+    </section>
+
+    <footer class="bg-stone-900 text-stone-400 pt-20 pb-12 border-t border-stone-800 text-sm relative overflow-hidden">
+        <!-- Subtle Glow Effects -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-primary/5 rounded-full blur-[100px] pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-0 right-1/4 w-96 h-96 bg-orange-500/5 rounded-full blur-[100px] pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-16">
+                <!-- Column 1: Logo & Social (Spans 4 columns) -->
+                <div class="lg:col-span-4 flex flex-col gap-8 reveal-on-scroll" data-delay="0">
+                    <div class="flex flex-col gap-6">
+                        <a href="#" class="flex items-center gap-3 group/logo">
+                            <img src="./imges/logo.png" alt="BWays Logo"
+                                class="h-12 w-auto object-contain transition-transform group-hover/logo:scale-110">
+                            <span class="text-2xl font-bold text-white tracking-tight">BWays<span
+                                    class="text-brand-primary">.</span></span>
+                        </a>
+                        <p class="text-stone-400 leading-relaxed max-w-sm text-base">
+                            Empowering businesses with integrated software solutions for a seamless digital future.
+                            Build, scale, and thrive.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-xl bg-stone-800/50 border border-stone-700/50 flex items-center justify-center text-stone-400 hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all duration-300 transform hover:-translate-y-1 shadow-sm">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-xl bg-stone-800/50 border border-stone-700/50 flex items-center justify-center text-stone-400 hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-all duration-300 transform hover:-translate-y-1 shadow-sm">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-xl bg-stone-800/50 border border-stone-700/50 flex items-center justify-center text-stone-400 hover:bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] hover:text-white hover:border-transparent transition-all duration-300 transform hover:-translate-y-1 shadow-sm">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links (Spans 2 columns) -->
+                <div class="lg:col-span-2 reveal-on-scroll" data-delay="100">
+                    <h4
+                        class="text-white font-bold mb-8 uppercase tracking-[0.2em] text-[11px] flex items-center gap-2">
+                        <span class="w-6 h-px bg-brand-primary"></span>
+                        Quick Links
+                    </h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">About
+                                Us</a></li>
+                        <li><a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">Our
+                                Team</a></li>
+                        <li><a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">Blogs</a>
+                        </li>
+                        <li><a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">Contact
+                                Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Services (Spans 3 columns) -->
+                <div class="lg:col-span-3 reveal-on-scroll" data-delay="200">
+                    <h4
+                        class="text-white font-bold mb-8 uppercase tracking-[0.2em] text-[11px] flex items-center gap-2">
+                        <span class="w-6 h-px bg-brand-primary"></span>
+                        Services
+                    </h4>
+                    <div class="grid grid-cols-1 gap-4">
+                        <a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">UI/UX
+                            Design</a>
+                        <a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">App
+                            Development</a>
+                        <a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">Digital
+                            Marketing</a>
+                        <a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">Web
+                            Development</a>
+                        <a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">Cyber
+                            Security</a>
+                    </div>
+                </div>
+
+                <!-- Column 4: Information (Spans 3 columns) -->
+                <div class="lg:col-span-3 reveal-on-scroll" data-delay="300">
+                    <h4
+                        class="text-white font-bold mb-8 uppercase tracking-[0.2em] text-[11px] flex items-center gap-2">
+                        <span class="w-6 h-px bg-brand-primary"></span>
+                        Information
+                    </h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">Working
+                                Process</a></li>
+                        <li><a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">Privacy
+                                Policy</a></li>
+                        <li><a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">Terms &
+                                Conditions</a></li>
+                        <li><a href="#" class="text-stone-500 hover:text-white footer-link transition-colors">FAQs</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+
+        </div>
+    </footer>
+
+    <script>
+        // Dynamic Apps Rendering
+        const appsData = [
+            {
+                name: 'BWays ERP',
+                icon: 'fa-building',
+                bgColor: 'bg-accent-light',
+                textColor: 'text-brand-primary',
+                delay: 0
+            },
+            {
+                name: 'BWays MachEasy',
+                icon: 'fa-cogs',
+                bgColor: 'bg-stone-100 dark:bg-stone-800',
+                textColor: 'text-stone-600 dark:text-stone-300',
+                delay: 100,
+                url: 'http://192.168.1.156/macheasy/auth/login'
+            },
+            {
+                name: 'Quality Tools',
+                icon: 'fa-cube',
+                bgColor: 'bg-teal-50 dark:bg-teal-900/30',
+                textColor: 'text-teal-600',
+                delay: 200,
+                url: 'http://103.25.126.162:8080/testqualitytool/output'
+            },
+            {
+                name: 'BWays Visitor',
+                icon: 'fa-id-card',
+                bgColor: 'bg-orange-50 dark:bg-orange-900/30',
+                textColor: 'text-orange-600',
+                delay: 300,
+                url: 'https://bways.compservtech.com/bwaysgateapp/visitor-registration?key=ab59fe46-c4f0-4bab-8c8a-6a1f9b64a1c8'
+            },
+            {
+                name: 'Setu',
+                icon: 'fa-file-export',
+                bgColor: 'bg-green-50 dark:bg-green-900/30',
+                textColor: 'text-green-600',
+                delay: 400,
+                url: 'http://192.168.1.16:4200/auth/login'
+            },
+            {
+                name: 'BWays Analytics',
+                icon: 'fa-chart-line',
+                bgColor: 'bg-rose-50 dark:bg-rose-900/30',
+                textColor: 'text-rose-600',
+                delay: 500,
+                url: 'http://103.25.126.162:8080/testbwaysanalytics/auth/login'
+            }
+        ];
+
+        const appsGrid = document.getElementById('apps-grid');
+        if (appsGrid) {
+            appsGrid.innerHTML = appsData.map(app => `
+                <div class="flex flex-col items-center gap-3 reveal-on-scroll" data-delay="${app.delay}" ${app.url ? `onclick="window.open('${app.url}', '_blank')"` : ''}>
+                    <div class="w-16 h-16 md:w-20 md:h-20 ${app.bgColor} rounded-[1.25rem] flex items-center justify-center ${app.textColor} text-2xl md:text-3xl shadow-sm border border-stone-100 dark:border-stone-700 card-interactive cursor-pointer group">
+                        <i class="fa-solid ${app.icon} group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h3 class="text-[10px] md:text-xs font-bold text-warm-text text-center leading-tight">${app.name}</h3>
+                </div>
+            `).join('');
+        }
+
+        const lenis = new Lenis({
+            duration: 1.5,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            wheelMultiplier: 1.1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        // Scroll Progress & Lenis RAF
+        lenis.on('scroll', (e) => {
+            const scrollPercent = (e.scroll / (e.limit)) * 100;
+            document.getElementById('scroll-progress').style.width = scrollPercent + '%';
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Smooth Scroll To Anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    lenis.scrollTo(target, { offset: -80 });
+                }
+            });
+        });
+
+        const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.dataset.delay || 0;
+                    setTimeout(() => {
+                        entry.target.classList.add('reveal-visible');
+                    }, delay);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll, .reveal-slide-left, .reveal-slide-right').forEach((el) => observer.observe(el));
+
+        // Counter Animation for Join Section
+        const countElement = document.getElementById('user-count');
+        const startCounter = () => {
+            let count = 0;
+            const target = 15;
+            const duration = 2000;
+            const step = (target / duration) * 10;
+            const timer = setInterval(() => {
+                count += step;
+                if (count >= target) {
+                    countElement.innerText = target;
+                    clearInterval(timer);
+                } else {
+                    countElement.innerText = Math.floor(count);
+                }
+            }, 10);
+        };
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                startCounter();
+                counterObserver.disconnect();
+            }
+        }, { threshold: 0.5 });
+
+        if (countElement) counterObserver.observe(countElement);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.classList.replace('fa-xmark', 'fa-bars');
+                } else {
+                    icon.classList.replace('fa-bars', 'fa-xmark');
+                }
+            });
+
+            // Close menu on link click
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>

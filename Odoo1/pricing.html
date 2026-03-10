@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - BWays</title>
+    <link href="./src/output.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-white dark:bg-stone-900 text-stone-800 font-sans">
+    <!-- Navbar -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-stone-900/80 backdrop-blur-md border-b border-stone-100 dark:border-stone-800">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="./imges/logo.png" alt="BWays Logo"
+                    class="h-8 w-auto object-contain transition-transform group-hover:scale-105">
+                <span class="font-bold text-xl tracking-tight text-stone-800 dark:text-white">BWays<span
+                        class="text-brand-primary">.</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-6">
+                <a href="index.html"
+                    class="text-xs font-bold uppercase tracking-widest text-stone-500 hover:text-brand-primary transition-colors">Home</a>
+                <a href="apps.html"
+                    class="text-xs font-bold uppercase tracking-widest text-stone-500 hover:text-brand-primary transition-colors">Apps</a>
+                <a href="industries.html"
+                    class="text-xs font-bold uppercase tracking-widest text-stone-500 hover:text-brand-primary transition-colors">Industries</a>
+                <a href="community.html"
+                    class="text-xs font-bold uppercase tracking-widest text-stone-500 hover:text-brand-primary transition-colors">Community</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-warm-text focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-stone-100 py-6 px-6">
+            <div class="flex flex-col gap-4">
+                <a href="index.html"
+                    class="text-lg font-bold text-warm-text hover:text-brand-primary transition-colors py-2 border-b border-stone-50">Home</a>
+                <a href="apps.html"
+                    class="text-lg font-bold text-warm-text hover:text-brand-primary transition-colors py-2 border-b border-stone-50">Apps</a>
+                <a href="industries.html"
+                    class="text-lg font-bold text-warm-text hover:text-brand-primary transition-colors py-2 border-b border-stone-50">Industries</a>
+                <a href="community.html"
+                    class="text-lg font-bold text-warm-text hover:text-brand-primary transition-colors py-2 border-b border-stone-50">Community</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-32 pb-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 px-4">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-warm-text mb-6">Simple, Transparent Pricing</h1>
+                <p class="text-warm-gray text-lg max-w-2xl mx-auto">
+                    Start for free and scale as you grow. No hidden costs.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- One App Free -->
+                <div
+                    class="p-10 rounded-[3rem] bg-white dark:bg-stone-800 border border-stone-100 dark:border-stone-700 shadow-sm hover:shadow-xl transition-all h-full flex flex-col items-center text-center">
+                    <h3 class="text-xl font-bold mb-4">One App</h3>
+                    <div class="text-5xl font-extrabold text-brand-primary mb-2">Free</div>
+                    <div class="text-stone-400 text-xs uppercase tracking-widest font-bold mb-10">Forever</div>
+                    <ul class="space-y-4 text-warm-gray mb-10 text-sm flex-grow">
+                        <li>Unlimited Users</li>
+                        <li>All features included</li>
+                        <li>Unlimited Hosting</li>
+                    </ul>
+                    <a href="#"
+                        class="w-full py-4 bg-stone-100 dark:bg-stone-700 text-warm-text font-bold rounded-2xl hover:bg-stone-200 transition-all">Start
+                        Now</a>
+                </div>
+
+                <!-- Standard -->
+                <div
+                    class="p-10 rounded-[3rem] bg-brand-primary/5 border-2 border-brand-primary shadow-xl shadow-brand-primary/10 h-full flex flex-col items-center text-center relative overflow-hidden group">
+                    <div
+                        class="absolute top-8 -right-12 bg-brand-primary text-white text-[10px] font-bold py-1 px-12 rotate-45 uppercase tracking-widest shadow-sm">
+                        Recommended
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Standard</h3>
+                    <div class="text-5xl font-extrabold text-brand-primary mb-2">₹700</div>
+                    <div class="text-stone-400 text-xs uppercase tracking-widest font-bold mb-10">/ User / Month</div>
+                    <ul class="space-y-4 text-warm-gray mb-10 text-sm flex-grow">
+                        <li>All Apps Included</li>
+                        <li>Multi-company support</li>
+                        <li>External API access</li>
+                    </ul>
+                    <a href="#"
+                        class="w-full py-4 bg-brand-primary text-white font-bold rounded-2xl hover:bg-brand-secondary transition-all shadow-lg shadow-brand-primary/20">Try
+                        Standard</a>
+                </div>
+
+                <!-- Custom -->
+                <div
+                    class="p-10 rounded-[3rem] bg-white dark:bg-stone-800 border border-stone-100 dark:border-stone-700 shadow-sm hover:shadow-xl transition-all h-full flex flex-col items-center text-center">
+                    <h3 class="text-xl font-bold mb-4">Custom</h3>
+                    <div class="text-5xl font-extrabold text-brand-primary mb-2">₹1200</div>
+                    <div class="text-stone-400 text-xs uppercase tracking-widest font-bold mb-10">/ User / Month</div>
+                    <ul class="space-y-4 text-warm-gray mb-10 text-sm flex-grow">
+                        <li>BWays Studio</li>
+                        <li>Customizable Dashboards</li>
+                        <li>Dedicated Account Manager</li>
+                    </ul>
+                    <a href="#"
+                        class="w-full py-4 bg-stone-100 dark:bg-stone-700 text-warm-text font-bold rounded-2xl hover:bg-stone-200 transition-all">Contact
+                        Us</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-12 px-6 border-t border-stone-100 dark:border-stone-800 text-center">
+        <p class="text-stone-400 text-xs uppercase tracking-widest font-bold">BWays Ecosystem • 2026</p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.classList.replace('fa-xmark', 'fa-bars');
+                } else {
+                    icon.classList.replace('fa-bars', 'fa-xmark');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
